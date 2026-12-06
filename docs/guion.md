@@ -1,6 +1,6 @@
 # Guion · EVU3 · Mi Canvas personal
 
-Una sección por lámina. Lo que está entre [corchetes] es para que lo completes con algo tuyo.
+Una sección por lámina.
 
 ## 1. Portada
 
@@ -16,7 +16,7 @@ Este es el modelo completo con la forma del lienzo del video: socios a la izquie
 
 ## 4. El corazón
 
-La pregunta del corazón es: ¿por qué deberían contratarme a mí y no a otra persona? Mi respuesta: soy un desarrollador backend Java que ya mantiene software en producción, y que además entiende a las personas detrás de cada requerimiento, porque antes fui psicólogo en selección. Tengo tres pruebas: bajé las microcaídas de 10 a 15 minutos a 1 a 2, migré junto al líder técnico un monolito antiguo a Spring Boot con arquitectura hexagonal, y cumplí la Ley 21.719 de datos personales. [Contar aquí un caso real en que la psicología me ayudó a entender un requerimiento.]
+La pregunta del corazón es: ¿por qué deberían contratarme a mí y no a otra persona? Mi respuesta: soy un desarrollador backend Java que ya mantiene software en producción, y que además entiende a las personas detrás de cada requerimiento, porque antes fui psicólogo en selección. Tengo tres pruebas: bajé las microcaídas de 10 a 15 minutos a 1 a 2, migré junto al líder técnico un monolito antiguo a Spring Boot con arquitectura hexagonal, y cumplí la Ley 21.719 de datos personales. Un ejemplo de lo segundo: en Almacenes Digitales atiendo clientes que llegan molestos diciendo que el sistema no funciona. Muchos son adultos mayores. Cuando me siento a escuchar y a hacer las preguntas correctas, a veces el problema no es la plataforma: el computador estaba desconectado o no sabían dónde hacer clic. Detrás del reclamo había una brecha digital, no un bug. Esa forma de escuchar la aprendí en psicología, y me sirve para no arreglar lo que no está roto y resolver lo que de verdad necesita la persona.
 
 ## 5. La propuesta de valor en el CV
 
