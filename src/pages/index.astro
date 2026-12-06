@@ -1,0 +1,470 @@
+---
+import '@fontsource/fraunces/latin-400.css';
+import '@fontsource/fraunces/latin-400-italic.css';
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '../styles/global.css';
+import Slide from '../components/Slide.astro';
+import Marco from '../components/Marco.astro';
+import { notas } from '../data/notas';
+import carta from '../data/carta.json';
+import monitor from '../assets/monitor.webp';
+import corazon from '../assets/corazon.webp';
+import paciente from '../assets/paciente.webp';
+import venas from '../assets/venas.webp';
+import oxigeno from '../assets/oxigeno.webp';
+import circulacion from '../assets/circulacion.webp';
+import equipo from '../assets/equipo.webp';
+import controles from '../assets/controles.webp';
+import liPerfil from '../assets/li-perfil.webp';
+import liRed from '../assets/li-red.webp';
+import logo from '../assets/logo-ipss.png';
+const T = notas.length;
+const p = (i: number) => ({ n: i, total: T, titulo: notas[i][0], notas: notas[i][1] });
+const cuerpoCarta = carta.slice(5, carta.length - 4);
+const cabCarta = carta.slice(0, 5);
+const firmaCarta = carta.slice(carta.length - 4);
+---
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Canvas personal · EVU3 · Camilo Lavado</title>
+</head>
+<body>
+<div id="prog"></div>
+<div id="deck">
+
+<!-- 1 PORTADA -->
+<Slide tono="noche" tag="Evaluación Sumativa N.° 3 · Gestión de Habilidades Profesionales" {...p(0)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 360px">
+    <div>
+      <img data-r src={logo.src} alt="Instituto Profesional San Sebastián" style="--d:0;height:52px;width:auto;opacity:.92" />
+      <h1 data-r style="--d:1;font-size:58px;margin-top:26px">El monitor de signos vitales:<br /><em style="font-size:66px">mi Canvas personal</em></h1>
+      <p data-r style="--d:2;font-size:21px;max-width:600px;margin-top:20px;line-height:1.45">Un modelo Canvas aplicado a mí mismo para llegar como desarrollador backend Java a la banca.</p>
+      <div data-r style="--d:3;margin-top:26px;display:grid;grid-template-columns:auto auto;gap:4px 22px;width:max-content">
+        <span class="mono">Alumno</span><span style="color:#fff;font-size:16px">Camilo Ignacio Lavado García</span>
+        <span class="mono">Docente</span><span style="color:#fff;font-size:16px">Claudia Silva</span>
+        <span class="mono">Sección</span><span style="color:#fff;font-size:16px">20 · Ingeniería en Informática</span>
+        <span class="mono">Fecha</span><span style="color:#fff;font-size:16px">Diciembre de 2026</span>
+      </div>
+    </div>
+    <div class="ilus"><img class="flota" src={monitor.src} alt="Monitor de signos vitales con una línea de pulso que termina en código" style="width:340px;height:340px;object-fit:contain" /></div>
+  </div>
+</Slide>
+
+<!-- 2 MAPA -->
+<Slide tag="El modelo" {...p(1)}>
+  <h2 data-r style="--d:0;font-size:36px">Un Canvas es un negocio en una hoja. <em>Aquí el negocio soy yo.</em></h2>
+  <table data-r class="mapa" style="--d:1;margin-top:16px">
+    <thead><tr><th style="width:21%">Signo vital</th><th style="width:25%">Bloque del Canvas</th><th>Pregunta que responde</th><th style="width:23%">Elemento de la EVU3</th></tr></thead>
+    <tbody>
+      <tr class="yo"><td>El corazón</td><td>Propuesta de valor</td><td>¿Por qué contratarme a mí y no a otra persona?</td><td>a. Propuesta de valor en el CV</td></tr>
+      <tr><td>El paciente</td><td>Segmento de clientes</td><td>¿A quién ayudo y dónde quiero trabajar?</td><td>b. Carta de presentación</td></tr>
+      <tr><td>Las venas</td><td>Canales</td><td>¿Cómo me encuentran los reclutadores?</td><td>c. Plan de networking</td></tr>
+      <tr><td>Los controles</td><td>Relación con clientes</td><td>¿Cómo capto, retengo y hago crecer la relación?</td><td>Seguimiento y entrevistas</td></tr>
+      <tr><td>El oxígeno</td><td>Recursos clave</td><td>¿Qué me mantiene vigente en el mercado?</td><td>Certificaciones y cursos</td></tr>
+      <tr><td>El pulso</td><td>Actividades clave</td><td>¿Qué hago cada semana para sostenerlo?</td><td>Rutina y plan</td></tr>
+      <tr><td>El equipo médico</td><td>Socios clave</td><td>¿Quién me ayuda a llegar?</td><td>Mentores y aliados</td></tr>
+      <tr><td>La circulación</td><td>Costos e ingresos</td><td>¿Cuánto invierto y cuánto espero ganar?</td><td>Pretensión de renta</td></tr>
+    </tbody>
+  </table>
+  <p slot="puente">Los nueve bloques del video, <em>en un solo lienzo.</em></p>
+</Slide>
+
+<!-- 3 CANVAS COMPLETO -->
+<Slide tag="El monitor completo · Los 9 bloques del lienzo" {...p(2)}>
+  <h2 data-r style="--d:0;font-size:30px">Mi modelo Canvas personal</h2>
+  <div class="lienzo" data-r style="--d:1">
+    <div class="b" style="grid-column:1;grid-row:1/3"><img src={equipo.src} alt="" /><span class="signo">Socios clave</span><h3>El equipo médico</h3><p>Líder técnico, docentes del IPSS, ex colegas que dan referencias, comunidad Java y plataformas de formación.</p></div>
+    <div class="b" style="grid-column:2;grid-row:1"><span class="signo">Actividades clave</span><h3>El pulso</h3><p>Producir, estudiar, construir, conectar y ensayar entrevistas STAR.</p></div>
+    <div class="b" style="grid-column:2;grid-row:2"><img src={oxigeno.src} alt="" /><span class="signo">Recursos clave</span><h3>El oxígeno</h3><p>Psicología, bootcamp Java, ciberseguridad, AWS Academy e inglés B2. En 2027: AWS, OCP y C1.</p></div>
+    <div class="b centro" style="grid-column:3;grid-row:1/3"><img src={corazon.src} alt="" /><span class="signo">Propuesta de valor</span><h3>El corazón</h3><p class="q2">Backend Java que mantiene software en producción y entiende a las personas detrás del requerimiento.</p></div>
+    <div class="b" style="grid-column:4;grid-row:1"><span class="signo">Relación con clientes</span><h3>Los controles</h3><p>Carta personalizada, seguimiento a 7 días, entrevistas STAR y entregas confiables.</p></div>
+    <div class="b" style="grid-column:4;grid-row:2"><img src={venas.src} alt="" /><span class="signo">Canales</span><h3>Las venas</h3><p>LinkedIn (1.307 contactos), caladev.page, GitHub, Get on Board, referidos.</p></div>
+    <div class="b" style="grid-column:5;grid-row:1/3"><img src={paciente.src} alt="" /><span class="signo">Segmento de clientes</span><h3>El paciente</h3><p>Área de Tecnología de Bci: APIs y microservicios con Spring Boot. Plan B: banca y fintech con Java.</p></div>
+    <div class="b baja" style="grid-column:1/3;grid-row:3"><span class="signo">Estructura de costos</span><h3>La circulación: lo que invierto</h3><p>Exámenes OCP (USD 245) y AWS CCP (USD 100), cursos de Spring Boot e inglés, horas vespertinas.</p></div>
+    <div class="b baja" style="grid-column:3/6;grid-row:3"><span class="signo">Fuente de ingresos</span><h3>La circulación: lo que recibo</h3><p>Sueldo de $1,8 a $2,0 millones líquidos al mes, con alza al certificarme.</p></div>
+  </div>
+  <p slot="puente">Partamos por el centro: <em>el corazón.</em></p>
+</Slide>
+
+<!-- 4 CORAZÓN -->
+<Slide tono="noche" tag="El corazón · Propuesta de valor" {...p(3)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 320px">
+    <div>
+      <p data-r class="mono" style="--d:0">¿Por qué contratarme a mí?</p>
+      <p data-r class="q" style="--d:1;font-size:40px;margin-top:12px;color:#fff">Desarrollo backend Java que <em>funciona todos los días</em>, y entiendo a las personas detrás de cada requerimiento.</p>
+      <div data-r style="--d:2;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <div class="card"><div class="cifra" style="font-size:48px;line-height:1.25"><span class="count" data-to="1">1</span>–2 min</div><p style="font-size:15px;margin-top:8px">duración de las microcaídas, antes de 10 a 15 minutos.</p></div>
+        <div class="card"><div class="cifra" style="font-size:34px;line-height:1.75">Java 8 → 17</div><p style="font-size:15px;margin-top:8px">migración a Spring Boot hexagonal, junto al líder técnico.</p></div>
+        <div class="card"><div class="cifra" style="font-size:34px;line-height:1.75">Psicólogo</div><p style="font-size:15px;margin-top:8px">con experiencia en selección: traduzco negocio en requerimientos.</p></div>
+      </div>
+    </div>
+    <div class="ilus"><img class="flota" src={corazon.src} alt="Corazón anatómico con llaves de código" style="width:300px;height:300px;object-fit:contain" /></div>
+  </div>
+  <p slot="puente">Una propuesta de valor tiene que verse <em>en el CV.</em></p>
+</Slide>
+
+<!-- 5 CV -->
+<Slide tag="El corazón · La propuesta de valor expresada en el CV" {...p(4)}>
+  <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:center;height:100%">
+    <div class="cv" data-r style="--d:0">
+      <h4>Camilo Ignacio Lavado García</h4>
+      <div class="tit"><span class="n">1</span>Desarrollador Backend Java | Spring Boot · APIs REST · SQL</div>
+      <div class="dat">Santiago, Chile · camilolavado.it@gmail.com · linkedin.com/in/camilo-lavado · caladev.page</div>
+      <div class="sec">Perfil</div>
+      <div><span class="n">2</span>Desarrollador backend con <mark>cuatro años</mark> construyendo y manteniendo software en producción. Trabajo con Java 17 y Spring Boot bajo arquitectura hexagonal, con integraciones al SII y a pasarelas de pago. <span class="n">4</span><mark>Psicólogo de formación</mark>: traduzco necesidades de negocio en requerimientos técnicos claros.</div>
+      <div class="sec">Experiencia</div>
+      <div><b>Almacenes Digitales</b> · Desarrollador backend · oct. 2025 – actualidad<br /><span style="color:#6a7180">Cargo contractual: Encargado de Atención al Cliente. Equipo de desarrollo de dos personas.</span></div>
+      <ul>
+        <li><span class="n">3</span>Redujo la duración de las microcaídas de <mark>10–15 a 1–2 minutos</mark>.</li>
+        <li>Migró, junto al líder técnico, un monolito Java 8 y PrimeFaces a Java 17 y Spring Boot hexagonal.</li>
+        <li>Cumplimiento de la Ley 21.719 (derechos ARCO) con anonimización idempotente.</li>
+      </ul>
+      <div style="margin-top:4px"><b>Gatblac</b> · Software Developer · jul. 2024 – mar. 2025 · SQL Server: <mark>+30%</mark> en consultas críticas.</div>
+      <div><b>Almacenes Digitales</b> · Desarrollador Full Stack · jun. 2022 – jun. 2024 · Java 8, JSF, API de WhatsApp Business.</div>
+      <div class="sec">Formación y certificaciones</div>
+      <div>Ingeniería en Informática, IP San Sebastián (en curso) · Psicología, U. Santo Tomás · Especialización en Ciberseguridad (2024) · Bootcamp Full Stack Java (2022) · AWS Academy Cloud Foundations · EnglishScore B2 (British Council, 2026)</div>
+    </div>
+    <div>
+      <h2 data-r style="--d:1;font-size:32px">Dónde vive la propuesta <em>en el CV</em></h2>
+      <div data-r style="--d:2;margin-top:14px">
+        <div class="nota-cv"><i>1</i><p><b>Titular.</b> Dice qué hago con las palabras que busca un reclutador de banca.</p></div>
+        <div class="nota-cv"><i>2</i><p><b>Perfil.</b> Resume la propuesta del corazón en tres líneas.</p></div>
+        <div class="nota-cv"><i>3</i><p><b>Logros con cifras.</b> Prueban la confiabilidad, no solo la nombran.</p></div>
+        <div class="nota-cv"><i>4</i><p><b>Diferenciador.</b> La psicología aparece como fortaleza, no como desvío.</p></div>
+      </div>
+      <p data-r class="aviso" style="--d:3;margin-top:14px">Versión banca: corrige el «Full Stack» del CV anterior y agrega Spring Boot, la arquitectura hexagonal y el inglés certificado.</p>
+    </div>
+  </div>
+</Slide>
+
+<!-- 6 PACIENTE -->
+<Slide tag="El paciente · Segmento de clientes" {...p(5)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 330px">
+    <div>
+      <h2 data-r style="--d:0">¿A quién ayudo? Al área de <em>Tecnología de Bci.</em></h2>
+      <div data-r style="--d:1;margin-top:22px">
+        <div class="linea-t"><b>Quiénes son</b><span>Equipos que diseñan microservicios y APIs con Spring Boot para la plataforma de integración del banco.</span></div>
+        <div class="linea-t"><b>Su dolor</b><span>Sistemas que no pueden caerse: más de 4,1 millones de transacciones digitales al día y un plan al 2028 centrado en tecnología y seguridad.</span></div>
+        <div class="linea-t"><b>Su momento</b><span>El Sistema de Finanzas Abiertas (Ley Fintec) parte en 2027 y exige APIs seguras entre bancos.</span></div>
+        <div class="linea-t"><b>Plan B</b><span>Otros bancos y fintech que trabajan con Java y Spring Boot.</span></div>
+      </div>
+    </div>
+    <div class="ilus"><img src={paciente.src} alt="Edificio de banco con un equipo de desarrollo y servidores" style="width:320px" /></div>
+  </div>
+  <p slot="puente">Ya sé a quién quiero llegar. ¿Cómo me encuentran <em>ellos a mí?</em></p>
+</Slide>
+
+<!-- 7 VENAS: LINKEDIN -->
+<Slide tag="Las venas · Canales de conexión" {...p(6)}>
+  <h2 data-r style="--d:0;font-size:38px">¿Cómo me encuentran los reclutadores? <em>Por LinkedIn.</em></h2>
+  <div style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.82fr) minmax(0,.7fr);gap:24px;margin-top:20px;align-items:start">
+    <div data-r style="--d:1"><Marco style="--h:auto" src={liPerfil} alt="Encabezado del perfil de LinkedIn de Camilo Lavado" /><p class="cap"><b>Mi perfil.</b> Portada, titular y aptitudes apuntan a backend Java.</p></div>
+    <div data-r style="--d:2"><Marco style="--h:auto" src={liRed} alt="Lista de contactos de LinkedIn con 1.307 contactos" /><p class="cap"><b>Mi red: 1.307 contactos</b> al 5 de diciembre de 2026. Nombres difuminados por privacidad.</p></div>
+    <div data-r style="--d:3">
+      <p class="mono">Otros canales</p>
+      <div class="linea-t" style="grid-template-columns:1fr;gap:2px"><b>caladev.page</b><span>Portafolio con proyectos.</span></div>
+      <div class="linea-t" style="grid-template-columns:1fr;gap:2px"><b>GitHub</b><span>Código que un técnico puede revisar.</span></div>
+      <div class="linea-t" style="grid-template-columns:1fr;gap:2px"><b>Get on Board</b><span>Portal donde Bci publica cargos TI.</span></div>
+      <div class="linea-t" style="grid-template-columns:1fr;gap:2px"><b>Referidos</b><span>Ex colegas y compañeros de carrera.</span></div>
+    </div>
+  </div>
+  <p slot="puente">Una red se construye <em>antes de necesitarla.</em></p>
+</Slide>
+
+<!-- 8 VENAS: NETWORKING -->
+<Slide tag="Las venas · Planificación de herramientas de networking" {...p(7)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 270px">
+    <div>
+      <h2 data-r style="--d:0;font-size:38px">Plan de networking, <em>amarrado a mi Carta Gantt.</em></h2>
+      <div data-r style="--d:1;margin-top:16px">
+        <div class="linea-t"><b><small>Dic. 2026 – jun. 2027</small>Mantener</b><span>LinkedIn al día, una publicación al mes sobre mi proyecto Spring Boot y conexiones nuevas en cuatro grupos: comunidad académica, ex colegas, comunidad Java y sector banca.</span></div>
+        <div class="linea-t"><b><small>Feb. – mar. 2027</small>Mostrar</b><span>Proyecto Spring Boot con pruebas (cobertura de 70% o más) publicado en GitHub y en caladev.page como caso de estudio.</span></div>
+        <div class="linea-t"><b><small>1 – 16 jul. 2027</small>Activar</b><span>«Open to Work» visible solo para reclutadores. Invitación y mensaje a la persona de atracción de talento de Bci identificada en la EVU1.</span></div>
+        <div class="linea-t"><b><small>Jul. – sep. 2027</small>Postular</b><span>LinkedIn Empleos y Get on Board con filtros Java, Spring Boot y banca. Seguimiento a los siete días hábiles, con un solo recordatorio.</span></div>
+        <div class="linea-t"><b><small>Siempre</small>Cuidar</b><span>Responder, agradecer, felicitar logros y pedir recomendaciones a ex colegas que puedan validar mi trabajo.</span></div>
+      </div>
+    </div>
+    <div class="ilus"><img src={venas.src} alt="Red de venas que termina en contactos" style="width:260px" /></div>
+  </div>
+</Slide>
+
+<!-- 8b CONTROLES Y EQUIPO -->
+<Slide tag="Relación con clientes y socios clave" {...p(8)}>
+  <h2 data-r style="--d:0;font-size:38px">Quién me acompaña y <em>cómo cuido la relación.</em></h2>
+  <div data-r style="--d:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px">
+    <div class="card" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start">
+      <img src={controles.src} alt="Ficha médica con pulso y un apretón de manos" style="width:120px;mix-blend-mode:multiply" />
+      <div><span class="signo">Los controles · Relación con clientes</span>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr);margin-top:8px"><b>Captar</b><span>Carta personalizada y contacto directo con atracción de talento.</span></div>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr)"><b>Retener</b><span>Entrevistas con método STAR y, ya dentro, entregas confiables en producción.</span></div>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr)"><b>Crecer</b><span>Pedir retroalimentación, autoevaluarme y certificarme para subir de nivel.</span></div>
+      </div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start">
+      <img src={equipo.src} alt="Equipo de tres personas con estetoscopio, notebook y libro" style="width:120px;mix-blend-mode:multiply" />
+      <div><span class="signo">El equipo médico · Socios clave</span>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr);margin-top:8px"><b>Mentores</b><span>Mi líder técnico y los docentes del IPSS.</span></div>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr)"><b>Referencias</b><span>Ex colegas de Almacenes Digitales y Gatblac.</span></div>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr)"><b>Formación</b><span>DevTalles, Oracle, AWS y British Council.</span></div>
+        <div class="linea-t" style="grid-template-columns:86px minmax(0,1fr)"><b>Comunidad</b><span>Desarrolladores Java y Spring con quienes aprendo.</span></div>
+      </div>
+    </div>
+  </div>
+  <p slot="puente">Y para sostener todo esto, <em>necesito oxígeno.</em></p>
+</Slide>
+
+<!-- 9 OXÍGENO -->
+<Slide tag="El oxígeno · Recursos clave" {...p(9)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 280px">
+    <div>
+      <h2 data-r style="--d:0;font-size:40px">Lo que me mantiene <em>respirando en el mercado.</em></h2>
+      <div data-r style="--d:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px">
+        <div>
+          <p class="mono">Lo que ya tengo</p>
+          <div style="margin-top:10px">
+            {['Psicología, U. Santo Tomás','Ing. en Informática, IPSS (en curso)','Bootcamp Full Stack Java (2022)','Especialización en Ciberseguridad (2024)','AWS Academy Cloud Foundations','EnglishScore B2, 499 pts (2026)','AI Fluency y Claude Code 101 (Anthropic)','4 años con Java en producción'].map((t) => <span class="chip">{t}</span>)}
+          </div>
+        </div>
+        <div>
+          <p class="mono">Lo que sumo en 2027</p>
+          <div style="margin-top:10px">
+            {['Ruta Java y Spring Boot, DevTalles','AWS Cloud Practitioner (ene. 2027)','Título técnico intermedio (jun. 2027)','Oracle OCP Java SE 21 (sep. 2027)','Inglés C1 (nov. 2027)'].map((t) => <span class="chip nuevo">{t}</span>)}
+          </div>
+          <p class="aviso" style="margin-top:14px">Fechas tomadas del plan de capacitación de mi EVU2.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ilus"><img src={oxigeno.src} alt="Pulmones que respiran burbujas con íconos de estudio" style="width:250px" /></div>
+  </div>
+  <p slot="puente">Con oxígeno no basta: el corazón necesita <em>un pulso constante.</em></p>
+</Slide>
+
+<!-- 10 PULSO -->
+<Slide tono="noche" tag="El pulso · Actividades clave" {...p(10)}>
+  <h2 data-r style="--d:0;font-size:40px">Lo que hago <em>cada semana</em> para que el corazón siga latiendo.</h2>
+  <svg data-r style="--d:1;margin-top:18px;width:100%;height:auto" viewBox="0 0 1120 240" fill="none" font-family="Inter,sans-serif">
+    <path d="M0 115 H110 L130 115 L150 45 L175 185 L195 115 H1120" stroke="#F0A59A" stroke-width="2.5" opacity=".55"/>
+    <g font-size="15">
+      <rect x="240" y="20" width="160" height="210" rx="10" fill="#18233D" stroke="rgba(240,165,154,.6)"/>
+      <text x="320" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0A59A">01</text>
+      <text x="320" y="100" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">Producir</text>
+      <text x="320" y="140" text-anchor="middle" fill="rgba(234,242,238,.8)">Mantener backend</text><text x="320" y="162" text-anchor="middle" fill="rgba(234,242,238,.8)">en producción</text><text x="320" y="184" text-anchor="middle" fill="rgba(234,242,238,.8)">en mi trabajo</text>
+      <rect x="415" y="20" width="160" height="210" rx="10" fill="#18233D" stroke="rgba(240,165,154,.6)"/>
+      <text x="495" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0A59A">02</text>
+      <text x="495" y="100" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">Estudiar</text>
+      <text x="495" y="140" text-anchor="middle" fill="rgba(234,242,238,.8)">Ruta fija de</text><text x="495" y="162" text-anchor="middle" fill="rgba(234,242,238,.8)">Spring Boot y</text><text x="495" y="184" text-anchor="middle" fill="rgba(234,242,238,.8)">certificaciones</text>
+      <rect x="590" y="20" width="160" height="210" rx="10" fill="#18233D" stroke="rgba(240,165,154,.6)"/>
+      <text x="670" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0A59A">03</text>
+      <text x="670" y="100" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">Construir</text>
+      <text x="670" y="140" text-anchor="middle" fill="rgba(234,242,238,.8)">Proyecto propio</text><text x="670" y="162" text-anchor="middle" fill="rgba(234,242,238,.8)">con pruebas</text><text x="670" y="184" text-anchor="middle" fill="rgba(234,242,238,.8)">automatizadas</text>
+      <rect x="765" y="20" width="160" height="210" rx="10" fill="#18233D" stroke="rgba(240,165,154,.6)"/>
+      <text x="845" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0A59A">04</text>
+      <text x="845" y="100" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">Conectar</text>
+      <text x="845" y="140" text-anchor="middle" fill="rgba(234,242,238,.8)">Cuidar la red</text><text x="845" y="162" text-anchor="middle" fill="rgba(234,242,238,.8)">y publicar</text><text x="845" y="184" text-anchor="middle" fill="rgba(234,242,238,.8)">avances</text>
+      <rect x="940" y="20" width="160" height="210" rx="10" fill="#3A2A3A" stroke="#F0A59A" stroke-width="2"/>
+      <text x="1020" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0A59A">05</text>
+      <text x="1020" y="100" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">Ensayar</text>
+      <text x="1020" y="140" text-anchor="middle" fill="rgba(234,242,238,.8)">Entrevistas</text><text x="1020" y="162" text-anchor="middle" fill="rgba(234,242,238,.8)">con el método</text><text x="1020" y="184" text-anchor="middle" fill="rgba(234,242,238,.8)">STAR</text>
+    </g>
+  </svg>
+  <p slot="puente">Todo esto cuesta. ¿Cuánto invierto <em>y cuánto espero recibir?</em></p>
+</Slide>
+
+<!-- 11 CIRCULACIÓN -->
+<Slide tag="La circulación · Costos e ingresos" {...p(11)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 300px">
+    <div>
+      <h2 data-r style="--d:0;font-size:40px">Lo que invierto en formación <em>vuelve como renta.</em></h2>
+      <div data-r style="--d:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px">
+        <div class="card">
+          <p class="mono">Costos: lo que invierto</p>
+          <div class="linea-t" style="grid-template-columns:1fr auto;margin-top:8px"><span>Examen Oracle OCP Java SE 21</span><b>USD 245</b></div>
+          <div class="linea-t" style="grid-template-columns:1fr auto"><span>Examen AWS Cloud Practitioner</span><b>USD 100</b></div>
+          <div class="linea-t" style="grid-template-columns:1fr auto"><span>Cursos de Spring Boot e inglés</span><b>mensual</b></div>
+          <div class="linea-t" style="grid-template-columns:1fr auto"><span>Horas vespertinas y fines de semana</span><b>tiempo</b></div>
+        </div>
+        <div class="card" style="border-color:var(--cobre);background:rgba(179,38,30,.06)">
+          <p class="mono">Ingresos: mi pretensión</p>
+          <div class="cifra" style="margin-top:14px">$1,8 a $2,0</div>
+          <p style="font-size:17px;margin-top:6px"><b>millones líquidos al mes</b></p>
+          <p style="font-size:15px;margin-top:12px">Parte baja del rango backend de la Guía Salarial TI 2026 de IT Hunters ($1,8 a $3 millones líquidos), porque es mi primer paso en banca. Las certificaciones sostienen la siguiente negociación.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ilus"><img src={circulacion.src} alt="Ciclo de arterias que llevan monedas y libros" style="width:280px" /></div>
+  </div>
+  <p slot="puente">Con el modelo listo, falta la puerta de entrada: <em>la carta.</em></p>
+</Slide>
+
+<!-- 12 CARTA -->
+<Slide tag="El paciente · Carta de presentación" {...p(12)}>
+  <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;height:100%;min-height:0">
+    <div class="carta" data-r style="--d:0">
+      {cabCarta.map((t, k) => <p style={k === 0 ? 'text-align:right' : k === 4 ? 'font-weight:600;margin-top:6px' : 'margin-bottom:0'}>{t}</p>)}
+      <div style="height:8px"></div>
+      {cuerpoCarta.map((t) => <p>{t}</p>)}
+      {firmaCarta.map((t, k) => <p style={k === 0 ? '' : 'margin-bottom:0;font-weight:' + (k === 1 ? '600' : '400')}>{t}</p>)}
+    </div>
+    <div>
+      <h2 data-r style="--d:1;font-size:32px">La misma carta de la EVU1, <em>dirigida a Bci.</em></h2>
+      <div data-r style="--d:2;margin-top:14px">
+        <div class="nota-cv"><i>1</i><p><b>Introducción.</b> Quién soy y por qué escribo.</p></div>
+        <div class="nota-cv"><i>2</i><p><b>El mercado.</b> Escasez de talento TI y finanzas abiertas.</p></div>
+        <div class="nota-cv"><i>3</i><p><b>Mi aporte.</b> Backend, confiabilidad y seguridad, con cifras.</p></div>
+        <div class="nota-cv"><i>4</i><p><b>Habilidades blandas.</b> Análisis, comunicación, disciplina y adaptabilidad.</p></div>
+        <div class="nota-cv"><i>5</i><p><b>Cierre.</b> Invita a una entrevista.</p></div>
+      </div>
+      <p data-r class="aviso" style="--d:3;margin-top:12px">Contacto simulado: la carta no se envió. Desliza la carta para leerla completa.</p>
+    </div>
+  </div>
+</Slide>
+
+<!-- 13 CIERRE -->
+<Slide tono="noche" tag="Signos vitales estables" {...p(13)}>
+  <div class="dos" style="grid-template-columns:minmax(0,1fr) 320px">
+    <div>
+      <h2 data-r style="--d:0;font-size:46px">Signos vitales estables. <em>Ahora toca ejecutar el plan.</em></h2>
+      <div data-r style="--d:1;margin-top:22px">
+        {['Corazón: una propuesta clara, visible en el CV.','Venas: una red de 1.307 contactos y un plan con fechas.','Oxígeno y pulso: una ruta de formación con certificaciones.','Circulación: una pretensión de renta defendible.','Meta: activar la búsqueda en julio de 2027, con el título técnico.'].map((t, k) => (
+          <p class="hair" style={`--d:${k + 1};padding:9px 0;font-size:19px`}>{t}</p>
+        ))}
+      </div>
+    </div>
+    <div class="ilus"><img class="flota" src={corazon.src} alt="Corazón latiendo" style="width:280px;height:280px;object-fit:contain" /></div>
+  </div>
+  <div slot="puente" style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:italic 400 44px var(--serif);color:var(--oro)">Gracias.</span><span class="mono" style="color:rgba(234,242,238,.55)">linkedin.com/in/camilo-lavado · caladev.page</span></div>
+</Slide>
+
+<!-- 14 FUENTES -->
+<Slide tag="Fuentes" {...p(14)}>
+  <h2 data-r style="--d:0;font-size:34px">Fuentes</h2>
+  <div data-r style="--d:1;margin-top:14px;columns:2;column-gap:40px">
+    {[
+      'Bci. (2026). Memoria Integrada 2025.',
+      'Diario Financiero. (2026, 2 de junio). CMF aplaza hasta 2027 la entrada en vigencia de las finanzas abiertas.',
+      'Get on Board. (s. f.). Especialista Integración Pleno en Bci.',
+      'Instituto Profesional San Sebastián. (s. f.). Apunte unidad 3: Gestión de habilidades profesionales [Material de asignatura].',
+      'Instituto Profesional San Sebastián. (s. f.). Infografía unidad 3 y sesión sincrónica «La gestión de las habilidades personales en el mercado laboral para lograr una sana inserción».',
+      'IT Hunters. (2026). XIII Guía Salarial TI 2026. Citado en Portal Innova (2026, 25 de febrero).',
+      'Lavado, C. (2026). EVU1: estrategias de inserción laboral en Bci; EVU2: plan de desarrollo laboral [Evaluaciones de la asignatura].',
+      'Osterwalder, A. y Pigneur, Y. (2010). Generación de modelos de negocio. Deusto.',
+      'Trabajar Desde Casa. (s. f.). Modelo Canvas: cómo aplicar el modelo Canvas en el lienzo [Video]. YouTube. https://www.youtube.com/watch?v=i1Le5GYkBT8',
+    ].map((t) => <p style="font-size:15px;line-height:1.45;margin-bottom:10px;break-inside:avoid;padding-left:22px;text-indent:-22px">{t}</p>)}
+  </div>
+  <p data-r class="aviso" style="--d:2;margin-top:6px">Ilustraciones generadas con Google Flow para esta presentación.</p>
+</Slide>
+
+</div>
+
+<button id="prev" class="nav" aria-label="Anterior">‹</button><button id="next" class="nav" aria-label="Siguiente">›</button>
+<div id="notas"></div>
+<div id="ayuda">← → avanzar · O vista general · N guion · P vista de orador · F pantalla completa</div>
+
+<div id="orador">
+  <div class="cab"><span>Vista de orador</span><span id="o-pos"></span></div>
+  <div><div class="hoy" id="o-titulo"></div><div id="o-notas"></div></div>
+  <div class="lado"><div><div class="lbl">Siguiente</div><div id="o-sig"></div></div><div><div class="lbl">Tiempo</div><div id="o-tiempo">00:00</div></div></div>
+  <div class="botones"><button id="o-ant">← Anterior</button><button id="o-sgt">Siguiente →</button><button id="o-reset">Reiniciar reloj</button></div>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll<HTMLElement>('.slide')];
+const deck = document.getElementById('deck')!;
+const canal = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('evu3-canvas') : null;
+const esOrador = location.hash === '#orador';
+let i = 0;
+function ajustar() {
+  const s = Math.min(innerWidth / 1280, (innerHeight - 30) / 720);
+  deck.style.transform = `translate(-50%,-50%) scale(${s})`;
+  deck.style.top = 'calc(50% - 15px)';
+}
+function ir(k: number, emitir = true) {
+  const nuevo = Math.max(0, Math.min(slides.length - 1, k));
+  deck.style.setProperty('--dir', nuevo >= i ? '1' : '-1');
+  i = nuevo;
+  slides.forEach((s, j) => s.classList.toggle('on', j === i));
+  (document.getElementById('prog') as HTMLElement).style.width = ((i + 1) / slides.length * 100) + '%';
+  const notas = slides[i].dataset.notas || '';
+  document.getElementById('notas')!.textContent = notas;
+  document.getElementById('o-titulo')!.textContent = `${i + 1}. ${slides[i].dataset.titulo}`;
+  document.getElementById('o-notas')!.textContent = notas;
+  document.getElementById('o-pos')!.textContent = `${i + 1} / ${slides.length}`;
+  document.getElementById('o-sig')!.textContent = slides[i + 1] ? slides[i + 1].dataset.titulo! : 'Fin';
+  if (emitir) canal?.postMessage({ i });
+  if (!esOrador) { contar(slides[i]); if (slides[i].dataset.titulo === 'Cierre') confeti(slides[i]); }
+}
+if (esOrador) document.body.classList.add('es-orador');
+canal?.addEventListener('message', (e) => ir(e.data.i, false));
+addEventListener('resize', ajustar);
+addEventListener('keydown', (e) => {
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); ir(i + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); ir(i - 1); }
+  else if (k === 'Home') ir(0); else if (k === 'End') ir(slides.length - 1);
+  else if (k === 'n' || k === 'N') document.body.classList.toggle('vernotas');
+  else if (k === 'o' || k === 'O') document.body.classList.toggle('vista-lista');
+  else if (k === 'p' || k === 'P') window.open(location.href.split('#')[0] + '#orador', 'orador', 'width=1100,height=700');
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (k === 'Escape') document.body.classList.remove('vista-lista');
+});
+slides.forEach((s, j) => s.addEventListener('click', (e) => {
+  if (document.body.classList.contains('vista-lista')) { e.stopPropagation(); document.body.classList.remove('vista-lista'); ir(j); }
+}));
+addEventListener('click', (e) => {
+  if (document.body.classList.contains('vista-lista') || document.body.classList.contains('es-orador')) return;
+  if ((e.target as HTMLElement).closest('#notas, .nav, .carta, .marco')) return;
+  ir((e as MouseEvent).clientX > innerWidth / 2 ? i + 1 : i - 1);
+});
+let tx = 0;
+addEventListener('touchstart', (e) => (tx = e.touches[0].clientX));
+addEventListener('touchend', (e) => { if ((e.target as HTMLElement).closest?.('.carta')) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ir(d < 0 ? i + 1 : i - 1); });
+document.getElementById('o-ant')!.onclick = () => ir(i - 1);
+document.getElementById('o-sgt')!.onclick = () => ir(i + 1);
+let t0 = Date.now();
+document.getElementById('o-reset')!.onclick = () => (t0 = Date.now());
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('o-tiempo')!.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function contar(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('.count').forEach((el) => {
+    const to = parseFloat(el.dataset.to!);
+    if (quieto) { el.textContent = String(to); return; }
+    let v = 15; el.textContent = String(v);
+    const t = setInterval(() => { v = Math.max(to, v - 1); el.textContent = String(v); if (v <= to) clearInterval(t); }, 90);
+  });
+}
+document.querySelectorAll<SVGSVGElement>('.slide svg').forEach((svg) => {
+  let n = 0;
+  svg.querySelectorAll<SVGElement>('rect[rx], text').forEach((el) => {
+    if (el.tagName === 'rect') { n++; el.classList.add('caja'); } else el.classList.add('aparece');
+    el.style.setProperty('--i', String(n));
+  });
+});
+addEventListener('mousemove', () => {
+  document.body.classList.add('mueve'); clearTimeout((window as any)._mv); (window as any)._mv = setTimeout(() => document.body.classList.remove('mueve'), 1800);
+});
+function confeti(slide: HTMLElement) {
+  if (quieto) return;
+  const col = ['#F0A59A', '#B3261E', '#F3EEE6', '#7F9BD0', '#FFFFFF'];
+  for (let k = 0; k < 44; k++) {
+    const c = document.createElement('i'); c.className = 'confeti';
+    c.style.cssText = `left:${74 + Math.random() * 6}%;top:42%;background:${col[k % 5]};--dx:${(Math.random() - .5) * 700}px;--dy:${-120 - Math.random() * 300}px;--r:${Math.random() * 720}deg;animation-delay:${Math.random() * .25}s`;
+    slide.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+document.getElementById('prev')!.onclick = (e) => { e.stopPropagation(); ir(i - 1); };
+document.getElementById('next')!.onclick = (e) => { e.stopPropagation(); ir(i + 1); };
+ajustar();
+ir(esOrador ? 0 : Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1), false);
+addEventListener('scroll', (e) => { const t = e.target as HTMLElement; if (t && t.matches?.('.slide,.inner,.cuerpo,#deck')) { t.scrollLeft = 0; t.scrollTop = 0; } }, true);
+</script>
+</body>
+</html>

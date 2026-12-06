@@ -1,0 +1,12 @@
+---
+const { tag, tono = 'papel', titulo = '', n = 0, total = 16, notas = '' } = Astro.props;
+const num = String(n + 1).padStart(2, '0');
+---
+<section class:list={['slide', tono === 'noche' && 'noche']} data-titulo={titulo} data-notas={notas}>
+  <div class="inner">
+    {tag && (<><div class="top"><span>{tag}</span><span class="marca">Mi Canvas personal</span></div><div class="rule"></div></>)}
+    <div class="cuerpo"><slot /></div>
+    <div class="puente"><slot name="puente" /></div>
+  </div>
+  <div class="foot"><span>{num} / {String(total).padStart(2, '0')}</span><span>Camilo Lavado · Gestión de Habilidades Profesionales · EVU3</span></div>
+</section>
