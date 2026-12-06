@@ -27,6 +27,8 @@ export const notas: [string, string][] = [
  'La carta es la misma de la EVU1, como pidió la profesora. Está dirigida a la persona de atracción de talento de Bci. Sigue la estructura del apunte: una introducción que capta la atención, por qué soy adecuado para el puesto y un cierre que invita a una entrevista. La carta no se envió, porque hoy no busco cambiarme antes de titularme.'],
 ['Cierre',
  'Signos vitales estables. El corazón tiene una propuesta clara, las venas tienen una red y un plan, el oxígeno tiene una ruta de formación y la circulación tiene una cifra defendible. Lo que sigue es ejecutar el plan y activar la búsqueda en julio de 2027. Gracias.'],
+['Anexo: Carta Gantt',
+ 'Como anexo, el resumen de la Carta Gantt que hice en la EVU2. Arriba va la formación: Spring Boot, AWS, inglés, el título técnico y la certificación Oracle. En rojo, la búsqueda de empleo: Open to Work y contacto con Bci en julio, postulaciones hasta septiembre y la meta de ingreso el 2 de noviembre de 2027. Cierra con una revisión anual del plan en diciembre.'],
 ['Fuentes',
  'Estas son las fuentes que usé para los datos y los conceptos.'],
 ];

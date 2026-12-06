@@ -30,6 +30,24 @@ const p = (i: number) => ({ n: i, total: T, titulo: notas[i][0], notas: notas[i]
 const cuerpoCarta = carta.slice(5, carta.length - 4);
 const cabCarta = carta.slice(0, 5);
 const firmaCarta = carta.slice(carta.length - 4);
+const g0 = Date.UTC(2026, 11, 1), g1 = Date.UTC(2028, 0, 1);
+const gx = (d: string) => { const [a, m, dd] = d.split('-').map(Number); return 300 + (Date.UTC(a, m - 1, dd) - g0) / (g1 - g0) * 810; };
+const gantt: [string, string, string, string][] = [
+  ['Ruta Java y Spring Boot (DevTalles)', '2026-12-07', '2027-03-12', 'f'],
+  ['AWS Cloud Practitioner', '2027-01-04', '2027-01-29', 'f'],
+  ['Proyecto Spring Boot con pruebas', '2027-02-01', '2027-03-12', 'p'],
+  ['Título técnico intermedio', '2027-03-20', '2027-06-30', 'f'],
+  ['Ritmo de estudio reducido', '2027-03-15', '2027-06-30', 'r'],
+  ['Inglés B2 a C1', '2027-01-04', '2027-10-29', 'f'],
+  ['Role playing con método STAR', '2027-05-03', '2027-08-27', 'p'],
+  ['Oracle OCP Java SE 21', '2027-07-05', '2027-09-24', 'f'],
+  ['Open to Work y contacto con Bci', '2027-07-01', '2027-07-16', 'b'],
+  ['Postulaciones banca y fintech', '2027-07-05', '2027-09-30', 'b'],
+  ['Ingreso meta (2 nov.)', '2027-11-02', '2027-11-09', 'b'],
+  ['Revisión anual del plan', '2027-12-13', '2027-12-17', 'p'],
+];
+const gcol: Record<string, string> = { f: '#1F2A44', p: '#3D5A8C', r: '#C2B8A6', b: '#B3261E' };
+const meses = ['dic', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 ---
 <html lang="es">
 <head>
@@ -344,8 +362,30 @@ const firmaCarta = carta.slice(carta.length - 4);
   <div slot="puente" style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:italic 400 44px var(--serif);color:var(--oro)">Gracias.</span><span class="mono" style="color:rgba(234,242,238,.55)">linkedin.com/in/camilo-lavado · caladev.page</span></div>
 </Slide>
 
+<!-- ANEXO GANTT -->
+<Slide tag="Anexo · Carta Gantt de la EVU2" {...p(14)}>
+  <h2 data-r style="--d:0;font-size:32px">El plan en el tiempo: <em>diciembre de 2026 a diciembre de 2027.</em></h2>
+  <svg data-r style="--d:1;margin-top:12px;width:100%;height:auto" viewBox="0 0 1120 420" fill="none" font-family="Inter,sans-serif">
+    {meses.map((m, k) => {
+      const x = 300 + k * (810 / 13);
+      return (<g><line x1={x} y1="22" x2={x} y2="410" stroke="rgba(27,34,48,.12)" /><text x={x + 31} y="14" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#B3261E">{m.toUpperCase()}</text></g>);
+    })}
+    <text x="300" y="418" font-family="JetBrains Mono,monospace" font-size="10" fill="#586070">2026</text><text x="363" y="418" font-family="JetBrains Mono,monospace" font-size="10" fill="#586070">2027</text>
+    {gantt.map(([t, a, b, c], k) => {
+      const y = 30 + k * 31.5; const x1 = gx(a); const w = Math.max(8, gx(b) - x1);
+      return (<g><text x="0" y={y + 17} font-size="14.5" fill="#1B2230">{t}</text><rect x={x1} y={y + 4} width={w} height="18" rx="4" fill={gcol[c]} /></g>);
+    })}
+  </svg>
+  <div data-r style="--d:2;display:flex;gap:22px;margin-top:4px;font-size:14px;color:var(--suave)">
+    <span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F2A44;margin-right:6px"></i>Formación</span>
+    <span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#3D5A8C;margin-right:6px"></i>Práctica y revisión</span>
+    <span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B3261E;margin-right:6px"></i>Búsqueda de empleo</span>
+    <span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C2B8A6;margin-right:6px"></i>Pausa planificada</span>
+  </div>
+</Slide>
+
 <!-- 14 FUENTES -->
-<Slide tag="Fuentes" {...p(14)}>
+<Slide tag="Fuentes" {...p(15)}>
   <h2 data-r style="--d:0;font-size:34px">Fuentes</h2>
   <div data-r style="--d:1;margin-top:14px;columns:2;column-gap:40px">
     {[
